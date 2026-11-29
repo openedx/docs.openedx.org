@@ -4,13 +4,13 @@
 #
 #    make upgrade
 #
-packaging==26.3
+packaging==26.4
     # via wheel
 wheel==0.48.0
     # via -r requirements/pip.in
 
 # The following packages are considered to be unsafe in a requirements file:
-pip==26.2.2
+pip==26.3
     # via -r requirements/pip.in
 setuptools==84.2.1
     # via -r requirements/pip.in
