@@ -9,7 +9,8 @@ Set Up an LTI Component Using a Reusable Configuration
 Use this guide to connect an LTI Consumer XBlock in Studio to a reusable
 configuration in LTI Store. This workflow supports LTI 1.1/1.2 and LTI 1.3 tools.
 
-Site operators create and manage the tool configuration in LTI store via Django Admin.
+Site operators create and manage the tool configuration in LTI Store via
+Django Admin.
 Changes to the configuration affect every LTI Consumer XBlock that references it.
 
 
@@ -314,7 +315,7 @@ Publish and Test
 +--------------------+------------------------+----------+----------------+
 | Review Date        | Working Group Reviewer | Release  | Test situation |
 +--------------------+------------------------+----------+----------------+
-| 2026-11-17         | Aamir Ayub             | Verawood | Pass           |
+| 2026-11-10         | Aamir Ayub             | Verawood | Pass           |
 +--------------------+------------------------+----------+----------------+
 | 2025-12-05         | LTI WG                 | Ulmo     | Pass           |
 +--------------------+------------------------+----------+----------------+
