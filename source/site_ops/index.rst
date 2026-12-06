@@ -14,13 +14,14 @@ Open edX Site Operators
       * :ref:`Tutor Concept (Operator)`
       * :ref:`Tutor QS (Operator)`
       
-      +++
-      .. button-link:: https://docs.tutor.edly.io/
-         :color: primary
-         :outline:
-         :expand:
+      .. card-footer::
 
-         Tutor Documentation (off-site)
+         .. button-link:: https://docs.tutor.edly.io/
+            :color: primary
+            :outline:
+            :expand:
+
+            Tutor Documentation (off-site)
 
    .. grid-item-card:: What's New
       :class-card: sd-shadow-md sd-p-2
@@ -35,13 +36,14 @@ Open edX Site Operators
       :class-footer: sd-border-0
 
 
-      +++
-      .. button-ref:: install_configure_run_guide/index
-         :color: primary
-         :outline:
-         :expand:
+      .. card-footer::
 
-         Installing, Configuring, and Running the Open edX Platform
+         .. button-ref:: install_configure_run_guide/index
+            :color: primary
+            :outline:
+            :expand:
+
+            Installing, Configuring, and Running the Open edX Platform
 
    .. grid-item-card:: How-To Guides
       :class-card: sd-shadow-md sd-p-2
@@ -51,13 +53,14 @@ Open edX Site Operators
       * :ref:`Configure Google Analytics`
       * :ref:`Enable a Waffle Flag for a User`
 
-      +++
-      .. button-ref:: how-tos/index
-         :color: primary
-         :outline:
-         :expand:
+      .. card-footer::
 
-         More How-Tos
+         .. button-ref:: how-tos/index
+            :color: primary
+            :outline:
+            :expand:
+
+            More How-Tos
 
 *******************************
 All Site Operators' Guides
