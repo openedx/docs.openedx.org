@@ -15,13 +15,15 @@ Open edX Developers
       * :ref:`qs Dev Contributing`
       * :ref:`Tutor QS (Dev)`
       * :ref:`XBlock Quickstart <xblock:Build an XBlock Quick Start>`
-      +++
-      .. button-ref:: quickstarts/index
-         :color: primary
-         :outline:
-         :expand:
 
-         More Quickstarts
+      .. card-footer::
+
+         .. button-ref:: quickstarts/index
+            :color: primary
+            :outline:
+            :expand:
+
+            More Quickstarts
 
    .. grid-item-card:: What's New
       :class-card: sd-shadow-md sd-p-2
@@ -38,13 +40,15 @@ Open edX Developers
 
       * :ref:`Enable Python Upgrade Automation`
       * :ref:`Enable JS Upgrade Automation`
-      +++
-      .. button-ref:: how-tos/index
-         :color: primary
-         :outline:
-         :expand:
 
-         More How-Tos
+      .. card-footer::
+
+         .. button-ref:: how-tos/index
+            :color: primary
+            :outline:
+            :expand:
+
+            More How-Tos
 
    .. grid-item-card:: Concepts
       :class-card: sd-shadow-md sd-p-2
@@ -56,13 +60,15 @@ Open edX Developers
       * :ref:`Hooks Extension Framework`
       * :ref:`Tutor Concept (Dev)`
       * :ref:`XBlock Concepts <xblock:XBlock Concepts>`
-      +++
-      .. button-ref:: concepts/index
-         :color: primary
-         :outline:
-         :expand:
 
-         More Concepts
+      .. card-footer::
+
+         .. button-ref:: concepts/index
+            :color: primary
+            :outline:
+            :expand:
+
+            More Concepts
 
    .. grid-item-card:: References
       :class-card: sd-shadow-md sd-p-2
@@ -75,13 +81,15 @@ Open edX Developers
       * `frontend-platform <https://openedx.github.io/frontend-platform>`_
       * :ref:`Aspects Home`
       * :ref:`XBlock Tutorial <xblock:Open edX XBlock Tutorial>`
-      +++
-      .. button-ref:: references/index
-         :color: primary
-         :outline:
-         :expand:
 
-         More References
+      .. card-footer::
+
+         .. button-ref:: references/index
+            :color: primary
+            :outline:
+            :expand:
+
+            More References
 
    .. grid-item-card:: Maintainers Home
       :class-card: sd-shadow-md sd-p-2
@@ -92,13 +100,14 @@ Open edX Developers
       * :ref:`Tools for Maintainers`
       * :ref:`Maintainer's Home`
 
-      +++
-      .. button-ref:: maintainers_home
-         :color: primary
-         :outline:
-         :expand:
+      .. card-footer::
 
-         Maintainers Home
+         .. button-ref:: maintainers_home
+            :color: primary
+            :outline:
+            :expand:
+
+            Maintainers Home
 
 .. toctree::
    :hidden:

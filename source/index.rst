@@ -74,13 +74,14 @@ Role Guides
 
       Build, run and analyze courses on the Open edX® Platform.
 
-      +++
-      .. button-ref:: educators/index
-         :color: primary
-         :outline:
-         :expand:
+      .. card-footer::
 
-         Educators' Home
+         .. button-ref:: educators/index
+            :color: primary
+            :outline:
+            :expand:
+
+            Educators' Home
 
    .. grid-item-card:: Learners
       :class-card: sd-shadow-md sd-p-2
@@ -93,13 +94,14 @@ Role Guides
 
       Learn and engage with Open edX® courses.
 
-      +++
-      .. button-ref:: learners/index
-         :color: primary
-         :outline:
-         :expand:
+      .. card-footer::
 
-         Learners' Home
+         .. button-ref:: learners/index
+            :color: primary
+            :outline:
+            :expand:
+
+            Learners' Home
 
    .. grid-item-card:: Site Operators
       :class-card: sd-shadow-md sd-p-2
@@ -112,13 +114,14 @@ Role Guides
 
       Deploy and run an Open edX® site.
 
-      +++
-      .. button-ref:: site_ops/index
-         :color: primary
-         :outline:
-         :expand:
+      .. card-footer::
 
-         Site Operators' Home
+         .. button-ref:: site_ops/index
+            :color: primary
+            :outline:
+            :expand:
+
+            Site Operators' Home
 
    .. grid-item-card:: Software Developers
       :class-card: sd-shadow-md sd-p-2
@@ -131,13 +134,14 @@ Role Guides
 
       Enhance and extend the Open edX® Platform.
 
-      +++
-      .. button-ref:: developers/index
-         :color: primary
-         :outline:
-         :expand:
+      .. card-footer::
 
-         Developers' Home
+         .. button-ref:: developers/index
+            :color: primary
+            :outline:
+            :expand:
+
+            Developers' Home
 
    .. grid-item-card:: Documentors
       :class-card: sd-shadow-md sd-p-2
@@ -154,13 +158,14 @@ Role Guides
          :maxdepth: 1
          :hidden:
 
-      +++
-      .. button-ref:: documentors/index
-         :color: primary
-         :outline:
-         :expand:
+      .. card-footer::
 
-         Documentors' Home
+         .. button-ref:: documentors/index
+            :color: primary
+            :outline:
+            :expand:
+
+            Documentors' Home
 
    .. grid-item-card:: Translators
       :class-card: sd-shadow-md sd-p-2
@@ -173,13 +178,14 @@ Role Guides
 
       Translate the Open edX® Platform.
 
-      +++
-      .. button-ref:: translators/index
-         :color: primary
-         :outline:
-         :expand:
+      .. card-footer::
 
-         Translators' Home
+         .. button-ref:: translators/index
+            :color: primary
+            :outline:
+            :expand:
+
+            Translators' Home
 
 
 .. toctree::
@@ -208,13 +214,14 @@ Core Contributors Handbook
 
       A central guide for all current and aspiring Core Contributors to the Open edX project
 
-      +++
-      .. button-ref:: handbook/index
-         :color: primary
-         :outline:
-         :expand:
+      .. card-footer::
 
-         Core Contributors' Handbook
+         .. button-ref:: handbook/index
+            :color: primary
+            :outline:
+            :expand:
+
+            Core Contributors' Handbook
 
 **************************
 Open edX Release Notes

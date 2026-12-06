@@ -107,10 +107,12 @@ Open edX Documentors
       :columns: 12
 
       A record of all documentation related decisions we've made.
-      +++
-      .. button-ref:: decisions/index
-         :color: primary
-         :outline:
-         :expand:
 
-         All Decisions
+      .. card-footer::
+
+         .. button-ref:: decisions/index
+            :color: primary
+            :outline:
+            :expand:
+
+            All Decisions
