@@ -83,6 +83,10 @@ Studio renames the ID in place, and the competency keeps its competency
 criteria. The ``previous_id`` column is used only during import; exported files
 do not include it.
 
+If the competency has child competencies, change the ``parent_id`` of each
+child's row to the new ID in the same file. For all the rules that a re-import
+file must follow, see :ref:`taxonomy-reimport-file-rules`.
+
 A competency added on the taxonomy editing page, or created through the REST
 API without an ID, gets a Competency ID generated from its name. If another
 competency in the taxonomy already has that ID, Studio adds a suffix such as
