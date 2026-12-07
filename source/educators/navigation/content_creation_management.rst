@@ -81,6 +81,7 @@ Course Tags and Taxonomies
    ../how-tos/content-tagging-how-tos/add_delete_course_tags.rst
    ../how-tos/content-tagging-how-tos/add_delete_tags_course_content.rst
    ../how-tos/content-tagging-how-tos/export_tag_data_from_course.rst
+   ../concepts/advanced_features/about_competency_status.rst
 
 .. _Add Text Components:
 

@@ -24,6 +24,7 @@ Other References
    running_pr_tests
    tools_for_maintainers
    a11y-ref
+   competency_status_reference
    internal_data_formats/index
    developer_guide/index
    /glossary
