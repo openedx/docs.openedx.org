@@ -40,9 +40,10 @@ You would find that your "*Untied* States" content would be properly tagged as
 
 Because the ID of the first tag is the same (1), any content that was tagged
 with “*Untied* States” will now be fixed to show “United States”. But because the
-ID of the second tag has been changed, it is treated as a totally new tag - all
-instances of the *"Canadia"* tag will be deleted, and a new “Canada” tag will be
-created in the taxonomy, but no content will have that tag yet.
+ID of the second tag has been changed, it is treated as a totally new tag - the
+*"Canadia"* tag will be deleted and will no longer appear on the content that
+used it, and a new “Canada” tag will be created in the taxonomy, but no content
+will have that tag yet.
 
 By keeping the ID the same (or not), you can control what will happen with new
 versions of the taxonomy - adding, renaming, moving, and deleting tags as
@@ -50,9 +51,46 @@ needed. (Note that during the re-import workflow, you'll get a chance to preview
 what changes will be applied before you finalize the update. That's a good time
 to double-check that the right thing - rename or delete - is about to happen.) 
 
-If in doubt, a good rule of thumb is to **never change the ID once a tag has been
-created**, unless you're certain you want to delete all occurrences of that tag
-and re-create a new similar tag from scratch.
+If in doubt, keep each tag's ID the same between imports. To give a tag a new ID 
+without deleting it, use the `previous_id` column described below. Changing the id
+column alone deletes the tag, and content that used the tag will no longer show it.
+
+Changing a tag's ID
+*******************
+
+To give an existing tag a new ID, add a ``previous_id`` column to the import
+file. Put the tag's current ID in ``previous_id`` and the new ID in ``id``. On
+re-import, the tag keeps its content tags and gets the new ID.
+
++-------------------+---------------+----------------------------------------------+
+| **previous_id**   | **ID**        | **Value**                                    |
++-------------------+---------------+----------------------------------------------+
+| 3                 | 17            | Canada                                       |
++-------------------+---------------+----------------------------------------------+
+
+In this example, the tag with ID ``3`` is renamed to ID ``17`` and keeps its
+content tags, instead of being deleted and re-created.
+
+The ``previous_id`` column is used only during import; exported files do not
+include it. The following rules apply to it.
+
+* The ``previous_id`` must be the current ID of a tag in the taxonomy. If no
+  tag has that ID, the import is rejected, and no new tag is created.
+* The new ID cannot be the ID of another tag that keeps its ID in the same
+  import.
+* Two tags can exchange IDs, and three or more tags can rotate IDs, in one
+  file. Every row involved must use ``previous_id``.
+* A row that does not use ``previous_id`` cannot take an ID that another row
+  in the same file previously used.
+* Changing only the uppercase and lowercase letters of an ID, such as
+  ``tag_1`` to ``TAG_1``, is a valid change.
+* If the tag has child tags, change the ``parent_id`` of each child's row to
+  the new ID. A child row that still uses the old ID is rejected.
+
+For the other rules that a re-import file must follow, see
+:ref:`taxonomy-reimport-file-rules`.
+
+In the Studio REST API, a tag's ID is its ``external_id`` field.
 
 Matching external systems/taxonomies
 ************************************
