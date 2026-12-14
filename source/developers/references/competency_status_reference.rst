@@ -28,15 +28,15 @@ Where the Code Lives
 What Happens When a Grade Is Saved
 **********************************
 
-1. The Open edX platform saves the subsection grade.
-2. Within the same database transaction, the platform calls
+#. The Open edX platform saves the subsection grade.
+#. Within the same database transaction, the platform calls
    ``record_graded_object_statuses`` to evaluate each criterion associated with
    the subsection and store the learner's criterion status. This applies to
    both individual and bulk grade updates. If the criterion status cannot be
    saved, the grade is not saved either.
-3. After the transaction commits, the platform queues the Celery task
+#. After the transaction commits, the platform queues the Celery task
    ``roll_up_competency_statuses_for_user``.
-4. The task calls ``roll_up_competency_statuses`` to recalculate statuses,
+#. The task calls ``roll_up_competency_statuses`` to recalculate statuses,
    starting with the criteria groups up to the root group, followed by the
    competency and its parent competencies.
 
