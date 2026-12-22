@@ -116,10 +116,10 @@ At this point you should have a Tutor installation that is suitable for
 development, but you're still missing a practical way to edit the code, test
 it locally, and then contribute it back.
 
-For the purposes of this tutorial, you'll be modifying code in the
-``openedx-platform`` repository, where the Open edX backend code lives.  Let's
-start by creating your own personal "fork" of it. A "fork" is essentially your
-own copy of the repository. `See here <https://docs.github.com/en/get-started/quickstart/fork-a-repo>`_ to learn more about forks.
+The Open edX backend code lives in the ``openedx-platform`` repository. This
+tutorial's exercise changes a frontend, but most contributions need the backend
+too, so let's start by creating your own personal "fork" of it. A "fork" is
+essentially your own copy of the repository. `See here <https://docs.github.com/en/get-started/quickstart/fork-a-repo>`_ to learn more about forks.
 
 Forking edx-platform
 ====================
@@ -274,45 +274,42 @@ Exercise: Update the Learner Dashboard
 **************************************
 
 The Learner Dashboard is the first page that students will see after they log
-into Open edX.
-
-The dashboard page will either be provided by a legacy server side template or by the learner-dashboard MFE.  Working with the MFE is usually the best choice.  Note that this tutorial is simplistic and appropriate to get started.  However, we don't recommend forking an MFE to customize it.  For extensive modifications, that might be necessary, but for simple things using design tokens and frontend plugin slots will be a much better alternative.
-
-Working with the Learner Dashboard MFE
-======================================
-
-
-
-Working with the Legacy Learner Dashboard
-=========================================
-On our Tutor dev environment, it is located at
-``http://local.openedx.io:8000/dashboard``
-
-.. image:: /_images/developers_quickstarts/learner_dashboard_before.png
-   :alt: Learner Dashboard page without any of our changes.
+into Open edX. It is provided by the learner-dashboard MFE that you started
+above, at ``http://apps.local.openedx.io:1996/learner-dashboard/``.
 
 As an exercise, you're going to make a small edit to the top of this page. This
 is not a change that will be merged upstream, but it will demonstrate the
 steps you will have to go through to make a real change.
 
-Edit the Template
------------------
+.. note::
 
-The template file for this page is at ``lms/templates/dashboard.html``. We're
-going to add a simple welcome message to the ``dashboard-notifications`` div::
+   This exercise is deliberately simple. We don't recommend forking an MFE to
+   customize it: for simple changes, design tokens and frontend plugin slots are
+   a much better alternative.
 
-    <div class="dashboard-notifications" tabindex="-1">
-        <!-- start new content -->
+Edit the Component
+==================
 
-        Welcome to your dashboard!
+The page is built by the React component in
+``src/containers/Dashboard/index.jsx``. We're going to add a simple welcome
+message above the list of courses, as the first child of the
+``DashboardLayout`` element:
 
-        <!-- end new content -->
+.. code-block:: jsx
+
+   <DashboardLayout
+     ...
+   >
+     {/* start new content */}
+     <p>Welcome to your dashboard!</p>
+     {/* end new content */}
+     <PathwaysPanelSlot pathwaysByCategory={pathways} />
+     <CoursesPanel />
+   </DashboardLayout>
 
 Feel free to replace the welcome text with any message you'd like and save the
-file. When you reload it in your browser, you should see something like this:
-
-.. image:: /_images/developers_quickstarts/learner_dashboard_after.png
-   :alt: Learner Dashboard page after we add the welcome message.
+file. The dev server rebuilds the page when the file changes, so reload it in
+your browser to see your message at the top of the dashboard.
 
 Standard Operating Procedure For Backend or Frontend Changes
 ============================================================
@@ -320,8 +317,9 @@ Standard Operating Procedure For Backend or Frontend Changes
 Make a Commit
 -------------
 
-Now that you've saved your changes, you can make a commit. First make a new
-branch with the name ``developer_quickstart``::
+Now that you've saved your changes, you can make a commit. From your
+``frontend-app-learner-dashboard`` directory, first make a new branch with the
+name ``developer_quickstart``::
 
     git checkout -b developer_quickstart
 
@@ -330,7 +328,7 @@ follow :doc:`openedx-proposals:best-practices/oep-0051-bp-conventional-commits`
 practices. In our case, we're making a new feature, so our commit message must
 be prefixed with "feat:" like so::
 
-    commit -a -m "feat: add welcome message to learner dashboard"
+    git commit -a -m "feat: add welcome message to learner dashboard"
 
 Push the Commit to Your Fork
 ----------------------------
@@ -351,7 +349,7 @@ Create A Pull Request
 
 Go to your fork.
 
-``https://github.com/<your_github_username>/edx-platform``
+``https://github.com/<your_github_username>/frontend-app-learner-dashboard``
 
 At the top of the page you'll see a section that will suggest that you make a
 new pull request.  Go ahead and click the big green button.
