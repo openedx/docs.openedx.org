@@ -202,7 +202,12 @@ On Tutor main, the learner dashboard and several other core frontend
 apps are built with `frontend-base <https://github.com/openedx/frontend-base>`_
 and served together as a single site. Log in to your LMS, then verify
 that the learner dashboard works at
-``http://apps.local.openedx.io:2000/learner-dashboard/``.
+``http://apps.local.openedx.io:8080/learner-dashboard/``. If you don't have
+a user yet, create one with:
+
+.. code-block:: bash
+
+   (tutor-main) $ tutor dev do createuser --staff --superuser <username> <email>
 
 To change the learner dashboard, follow the same fork and clone workflow
 described above for the
@@ -226,9 +231,9 @@ the site's packages. You can follow its progress with:
 
    (tutor-main) $ tutor dev logs -f mfe-dev
 
-Once the logs say ``compiled successfully``, the learner dashboard is
-served from your clone at
-``http://apps.local.openedx.io:8080/learner-dashboard/``.
+Once the logs say ``compiled successfully``, the learner dashboard at
+``http://apps.local.openedx.io:8080/learner-dashboard/`` is served from your
+clone.
 
 .. image:: /_images/developers_quickstarts/learner_dashboard_before.png
    :alt: Learner Dashboard page without any of our changes.
