@@ -116,10 +116,10 @@ At this point you should have a Tutor installation that is suitable for
 development, but you're still missing a practical way to edit the code, test
 it locally, and then contribute it back.
 
-For the purposes of this tutorial, you'll be modifying code in the
-``openedx-platform`` repository, where the Open edX backend code lives.  Let's
-start by creating your own personal "fork" of it. A "fork" is essentially your
-own copy of the repository. `See here <https://docs.github.com/en/get-started/quickstart/fork-a-repo>`_ to learn more about forks.
+The Open edX backend code lives in the ``openedx-platform`` repository. This
+tutorial's exercise changes a frontend, but most contributions need the backend
+too, so let's start by creating your own personal "fork" of it. A "fork" is
+essentially your own copy of the repository. `See here <https://docs.github.com/en/get-started/quickstart/fork-a-repo>`_ to learn more about forks.
 
 Forking edx-platform
 ====================
@@ -176,140 +176,113 @@ Working with an MFE
 ===================
 
 Most of the Open edX platform's frontends have migrated from backend
-Django templates to microfrontends based on the React framework
-(MFEs).  If you are interested in updating frontend code, MFEs are
-probably where you want to focus.  There are different ways of
-configuring your development environment, but a common one is to use
-Tutor to serve the backend services and run your MFE locally using npm
-dev start.
+Django templates to frontend apps based on the React framework, also
+called microfrontends (MFEs). If you are interested in updating frontend
+code, this is probably where you want to focus. Tutor serves these apps
+through its ``mfe`` plugin.
 
-To run MFEs in Tutor requires enabling a plugin, Tutor MFE.
-
-Start by verifying that the mfe plugin is installed and enabled
+Start by verifying that the ``mfe`` plugin is installed and enabled:
 
 .. code-block:: bash
 
    (tutor-main) $ tutor plugins list
-   
-   NAME         STATUS          VERSION
-   discovery    installed       19.0.0
-   forum        installed       19.0.0
-   indigo       ✅ enabled      19.0.1
-   jupyter      installed       19.0.0
-   mfe          ✅ enabled      19.0.0
 
-If ``mfe`` isn't enabled run the following command to do so
+   NAME         STATUS          VERSION
+   ...
+   mfe          ✅ enabled      22.1.2
+
+If ``mfe`` isn't enabled, run the following commands to enable it:
 
 .. code-block:: bash
 
    (tutor-main) $ tutor plugins enable mfe
-   (tutor-main) $ tutor dev stop
    (tutor-main) $ tutor dev launch
 
-Once Tutor has restarted with the ``mfe`` plugin enabled you will see a few more URLs listed.
+On Tutor main, the learner dashboard and several other core frontend
+apps are built with `frontend-base <https://github.com/openedx/frontend-base>`_
+and served together as a single site. Log in to your LMS, then verify
+that the learner dashboard works at
+``http://apps.local.openedx.io:8080/learner-dashboard/``. If you don't have
+a user yet, create one with:
 
 .. code-block:: bash
 
-   http://apps.local.openedx.io:1984/communications
-   http://apps.local.openedx.io:1990/learner-record
-   http://apps.local.openedx.io:1993/ora-grading
-   http://apps.local.openedx.io:1994/gradebook
-   http://apps.local.openedx.io:1995/profile
-   http://apps.local.openedx.io:1996/learner-dashboard
-   http://apps.local.openedx.io:1997/account
-   http://apps.local.openedx.io:2000/learning
-   http://apps.local.openedx.io:2002/discussions
+   (tutor-main) $ tutor dev do createuser --staff --superuser <username> <email>
 
-These ports and paths are to specific MFEs made available via the MFE plugin.
-
-In order to develop locally, you will need to fork and clone the MFE
-repository as you did for edx-platform, bind mount the directory, stop
-the Tutor-hosted MFE and start a local npm dev server.  Let's do so
-with the Learner Dashboard MFE.
-
-First, you should verify that the learner dashboard is working
-correctly after you have installed the MFE plugin.  Assuming
-everything is configured in the standard way, your URL should be
-``http://apps.local.openedx.io:1996/learner-dashboard/``
-
-Follow the same, fork, clone workflow described above and clone the
-learner-dashboard
+To change the learner dashboard, follow the same fork and clone workflow
+described above for the
 ``https://github.com/openedx/frontend-app-learner-dashboard``
-repository locally.
+repository. Keep the name of the cloned directory as
+``frontend-app-learner-dashboard``: Tutor relies on it to recognize the app.
 
-Add a tutor mount for your cloned directory.
-
-.. code-block:: bash
-
-   (tutor-main) $ tutor mounts add /home/git/frontend-app-learner-dashboard
-
-Next, ensure that the learner-dashboard MFE is stopped
+Then add a Tutor mount for your cloned directory, and relaunch Tutor:
 
 .. code-block:: bash
 
-   (tutor-main) $ tutor dev stop learner-dashboard
+   (tutor-main) $ tutor mounts add /path/to/frontend-app-learner-dashboard
+   (tutor-main) $ tutor dev launch
 
-Reloading the learner dashboard page in the browser should now yield an error.
-
-Now its time to replace the default Tutor-hosted learner-dashboard with a
-local version.  That version will use a dev config file to connect to
-the Tutor-hosted backend and to bind to the expected port.
-
-.. admonition:: Local MFE Support and npm dev Profiles
-
-   Not every MFE currently has an ``npm run dev`` command that will
-   work with Tutor, though it is possible to create one if that is the
-   case for the MFE you are developing, , using `an existing one
-   <https://github.com/openedx/frontend-app-learner-dashboard/pull/530/files>`_
-   as a template.
-
-From the directory containing the local copy of the learner-dashboard
-repository start the npm dev server.
+Tutor now builds and starts an ``mfe-dev`` service: a development server
+that runs the site with your clone mounted in it, and rebuilds it whenever
+you change a file. The first start takes a few minutes while it installs
+the site's packages. You can follow its progress with:
 
 .. code-block:: bash
 
-   (tutor-main) $ npm run dev
+   (tutor-main) $ tutor dev logs -f mfe-dev
+
+Once the logs say ``compiled successfully``, the learner dashboard at
+``http://apps.local.openedx.io:8080/learner-dashboard/`` is served from your
+clone.
+
+.. image:: /_images/developers_quickstarts/learner_dashboard_before.png
+   :alt: Learner Dashboard page without any of our changes.
+
+.. seealso::
+
+   The `tutor-mfe documentation <https://github.com/overhangio/tutor-mfe>`_
+   explains how to develop frontend apps and MFEs with Tutor in more detail.
 
 Exercise: Update the Learner Dashboard
 **************************************
 
 The Learner Dashboard is the first page that students will see after they log
-into Open edX.
-
-The dashboard page will either be provided by a legacy server side template or by the learner-dashboard MFE.  Working with the MFE is usually the best choice.  Note that this tutorial is simplistic and appropriate to get started.  However, we don't recommend forking an MFE to customize it.  For extensive modifications, that might be necessary, but for simple things using design tokens and frontend plugin slots will be a much better alternative.
-
-Working with the Learner Dashboard MFE
-======================================
-
-
-
-Working with the Legacy Learner Dashboard
-=========================================
-On our Tutor dev environment, it is located at
-``http://local.openedx.io:8000/dashboard``
-
-.. image:: /_images/developers_quickstarts/learner_dashboard_before.png
-   :alt: Learner Dashboard page without any of our changes.
+into Open edX. Your development server provides it at
+``http://apps.local.openedx.io:8080/learner-dashboard/``.
 
 As an exercise, you're going to make a small edit to the top of this page. This
 is not a change that will be merged upstream, but it will demonstrate the
 steps you will have to go through to make a real change.
 
-Edit the Template
------------------
+.. note::
 
-The template file for this page is at ``lms/templates/dashboard.html``. We're
-going to add a simple welcome message to the ``dashboard-notifications`` div::
+   This exercise is deliberately simple. We don't recommend forking an MFE to
+   customize it: for simple changes, design tokens and frontend plugin slots are
+   a much better alternative.
 
-    <div class="dashboard-notifications" tabindex="-1">
-        <!-- start new content -->
+Edit the Component
+==================
 
-        Welcome to your dashboard!
+The page is built by the React component in
+``src/containers/Dashboard/index.jsx``. We're going to add a simple welcome
+message above the list of courses, as the first child of the
+``DashboardLayout`` element:
 
-        <!-- end new content -->
+.. code-block:: jsx
+
+   <DashboardLayout
+     ...
+   >
+     {/* start new content */}
+     <p>Welcome to your dashboard!</p>
+     {/* end new content */}
+     <PathwaysPanelSlot pathwaysByCategory={pathways} />
+     <CoursesPanel />
+   </DashboardLayout>
 
 Feel free to replace the welcome text with any message you'd like and save the
-file. When you reload it in your browser, you should see something like this:
+file. The development server rebuilds the page when the file changes. When you
+reload it in your browser, you should see something like this:
 
 .. image:: /_images/developers_quickstarts/learner_dashboard_after.png
    :alt: Learner Dashboard page after we add the welcome message.
@@ -320,8 +293,9 @@ Standard Operating Procedure For Backend or Frontend Changes
 Make a Commit
 -------------
 
-Now that you've saved your changes, you can make a commit. First make a new
-branch with the name ``developer_quickstart``::
+Now that you've saved your changes, you can make a commit. From your
+``frontend-app-learner-dashboard`` directory, first make a new branch with the
+name ``developer_quickstart``::
 
     git checkout -b developer_quickstart
 
@@ -330,7 +304,7 @@ follow :doc:`openedx-proposals:best-practices/oep-0051-bp-conventional-commits`
 practices. In our case, we're making a new feature, so our commit message must
 be prefixed with "feat:" like so::
 
-    commit -a -m "feat: add welcome message to learner dashboard"
+    git commit -a -m "feat: add welcome message to learner dashboard"
 
 Push the Commit to Your Fork
 ----------------------------
@@ -351,7 +325,7 @@ Create A Pull Request
 
 Go to your fork.
 
-``https://github.com/<your_github_username>/edx-platform``
+``https://github.com/<your_github_username>/frontend-app-learner-dashboard``
 
 At the top of the page you'll see a section that will suggest that you make a
 new pull request.  Go ahead and click the big green button.
@@ -404,4 +378,6 @@ section of the documentation for links to some places where you could get help.
 | Review Date  | Working Group Reviewer        |   Release                         |Test situation                  |
 +--------------+-------------------------------+-----------------------------------+--------------------------------+
 | 2025-03-19   | e0d (Ed Zarecor)              | master/main, on Tutor dev locally | Pass                           |
++--------------+-------------------------------+-----------------------------------+--------------------------------+
+| 2026-12-23   | irfanuddinahmad (Irfan Ahmad) | master/main, on Tutor dev locally | Pass (see PR #1567)            |
 +--------------+-------------------------------+-----------------------------------+--------------------------------+
