@@ -176,106 +176,74 @@ Working with an MFE
 ===================
 
 Most of the Open edX platform's frontends have migrated from backend
-Django templates to microfrontends based on the React framework
-(MFEs).  If you are interested in updating frontend code, MFEs are
-probably where you want to focus.  There are different ways of
-configuring your development environment, but a common one is to use
-Tutor to serve the backend services and run your MFE locally using npm
-dev start.
+Django templates to frontend apps based on the React framework, also
+called microfrontends (MFEs). If you are interested in updating frontend
+code, this is probably where you want to focus. Tutor serves these apps
+through its ``mfe`` plugin.
 
-To run MFEs in Tutor requires enabling a plugin, Tutor MFE.
-
-Start by verifying that the mfe plugin is installed and enabled
+Start by verifying that the ``mfe`` plugin is installed and enabled:
 
 .. code-block:: bash
 
    (tutor-main) $ tutor plugins list
-   
-   NAME         STATUS          VERSION
-   discovery    installed       19.0.0
-   forum        installed       19.0.0
-   indigo       ✅ enabled      19.0.1
-   jupyter      installed       19.0.0
-   mfe          ✅ enabled      19.0.0
 
-If ``mfe`` isn't enabled run the following command to do so
+   NAME         STATUS          VERSION
+   ...
+   mfe          ✅ enabled      22.1.2
+
+If ``mfe`` isn't enabled, run the following commands to enable it:
 
 .. code-block:: bash
 
    (tutor-main) $ tutor plugins enable mfe
-   (tutor-main) $ tutor dev stop
    (tutor-main) $ tutor dev launch
 
-Once Tutor has restarted with the ``mfe`` plugin enabled you will see a few more URLs listed.
+On Tutor main, the learner dashboard and several other core frontend
+apps are built with `frontend-base <https://github.com/openedx/frontend-base>`_
+and served together as a single site. Log in to your LMS, then verify
+that the learner dashboard works at
+``http://apps.local.openedx.io:2000/learner-dashboard/``.
 
-.. code-block:: bash
-
-   http://apps.local.openedx.io:1984/communications
-   http://apps.local.openedx.io:1990/learner-record
-   http://apps.local.openedx.io:1993/ora-grading
-   http://apps.local.openedx.io:1994/gradebook
-   http://apps.local.openedx.io:1995/profile
-   http://apps.local.openedx.io:1996/learner-dashboard
-   http://apps.local.openedx.io:1997/account
-   http://apps.local.openedx.io:2000/learning
-   http://apps.local.openedx.io:2002/discussions
-
-These ports and paths are to specific MFEs made available via the MFE plugin.
-
-In order to develop locally, you will need to fork and clone the MFE
-repository as you did for edx-platform, bind mount the directory, stop
-the Tutor-hosted MFE and start a local npm dev server.  Let's do so
-with the Learner Dashboard MFE.
-
-First, you should verify that the learner dashboard is working
-correctly after you have installed the MFE plugin.  Assuming
-everything is configured in the standard way, your URL should be
-``http://apps.local.openedx.io:1996/learner-dashboard/``
-
-Follow the same, fork, clone workflow described above and clone the
-learner-dashboard
+To change the learner dashboard, follow the same fork and clone workflow
+described above for the
 ``https://github.com/openedx/frontend-app-learner-dashboard``
-repository locally.
+repository. Keep the name of the cloned directory as
+``frontend-app-learner-dashboard``: Tutor relies on it to recognize the app.
 
-Add a tutor mount for your cloned directory.
-
-.. code-block:: bash
-
-   (tutor-main) $ tutor mounts add /home/git/frontend-app-learner-dashboard
-
-Next, ensure that the learner-dashboard MFE is stopped
+Then add a Tutor mount for your cloned directory, and relaunch Tutor:
 
 .. code-block:: bash
 
-   (tutor-main) $ tutor dev stop learner-dashboard
+   (tutor-main) $ tutor mounts add /path/to/frontend-app-learner-dashboard
+   (tutor-main) $ tutor dev launch
 
-Reloading the learner dashboard page in the browser should now yield an error.
-
-Now its time to replace the default Tutor-hosted learner-dashboard with a
-local version.  That version will use a dev config file to connect to
-the Tutor-hosted backend and to bind to the expected port.
-
-.. admonition:: Local MFE Support and npm dev Profiles
-
-   Not every MFE currently has an ``npm run dev`` command that will
-   work with Tutor, though it is possible to create one if that is the
-   case for the MFE you are developing, , using `an existing one
-   <https://github.com/openedx/frontend-app-learner-dashboard/pull/530/files>`_
-   as a template.
-
-From the directory containing the local copy of the learner-dashboard
-repository start the npm dev server.
+Tutor now builds and starts an ``mfe-dev`` service: a development server
+that runs the site with your clone mounted in it, and rebuilds it whenever
+you change a file. The first start takes a few minutes while it installs
+the site's packages. You can follow its progress with:
 
 .. code-block:: bash
 
-   (tutor-main) $ npm run dev
+   (tutor-main) $ tutor dev logs -f mfe-dev
+
+Once the logs say ``compiled successfully``, the learner dashboard is
+served from your clone at
+``http://apps.local.openedx.io:8080/learner-dashboard/``.
+
+.. image:: /_images/developers_quickstarts/learner_dashboard_before.png
+   :alt: Learner Dashboard page without any of our changes.
+
+.. seealso::
+
+   The `tutor-mfe documentation <https://github.com/overhangio/tutor-mfe>`_
+   explains how to develop frontend apps and MFEs with Tutor in more detail.
 
 Exercise: Update the Learner Dashboard
 **************************************
 
 The Learner Dashboard is the first page that students will see after they log
-into Open edX. It is provided by the learner-dashboard MFE that you started
-above, at ``http://apps.local.openedx.io:1996/learner-dashboard/``.
+into Open edX. Your development server provides it at
+``http://apps.local.openedx.io:8080/learner-dashboard/``.
 
 As an exercise, you're going to make a small edit to the top of this page. This
 is not a change that will be merged upstream, but it will demonstrate the
@@ -308,8 +276,11 @@ message above the list of courses, as the first child of the
    </DashboardLayout>
 
 Feel free to replace the welcome text with any message you'd like and save the
-file. The dev server rebuilds the page when the file changes, so reload it in
-your browser to see your message at the top of the dashboard.
+file. The development server rebuilds the page when the file changes. When you
+reload it in your browser, you should see something like this:
+
+.. image:: /_images/developers_quickstarts/learner_dashboard_after.png
+   :alt: Learner Dashboard page after we add the welcome message.
 
 Standard Operating Procedure For Backend or Frontend Changes
 ============================================================
@@ -402,4 +373,6 @@ section of the documentation for links to some places where you could get help.
 | Review Date  | Working Group Reviewer        |   Release                         |Test situation                  |
 +--------------+-------------------------------+-----------------------------------+--------------------------------+
 | 2025-03-19   | e0d (Ed Zarecor)              | master/main, on Tutor dev locally | Pass                           |
++--------------+-------------------------------+-----------------------------------+--------------------------------+
+| 2026-12-23   | irfanuddinahmad (Irfan Ahmad) | master/main, on Tutor dev locally | Pass (see PR #1567)            |
 +--------------+-------------------------------+-----------------------------------+--------------------------------+
